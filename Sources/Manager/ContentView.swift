@@ -33,6 +33,9 @@ private struct WindowAppearance: NSViewRepresentable {
             let win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 450),
                                styleMask: [.titled, .closable, .miniaturizable, .resizable],
                                backing: .buffered, defer: false)
+            // Retain the window across close/reopen; its NSTextView is reused.
+            // AppKit otherwise releases NSWindow on close, leaving a dangling reference.
+            win.isReleasedWhenClosed = false
             win.title = "UEFN Mac Patcher — Console"
             win.minSize = NSSize(width: 480, height: 260)
             let scroll = NSScrollView(frame: win.contentView!.bounds)
