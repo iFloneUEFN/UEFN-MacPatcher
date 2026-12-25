@@ -9,9 +9,7 @@ struct Bottle: Identifiable, Hashable {
 @MainActor final class BridgeManager: ObservableObject {
     @Published var bottles: [Bottle] = []
     @Published var selected: String = ""
-    @Published var finder = true
-    @Published var picker = true
-    @Published var startup = true
+    @Published var editorBridgeEnabled = true
     @Published var status = "Ready. Choose a CrossOver bottle."
     @Published var busy = false
     @Published var installed = false
@@ -46,11 +44,11 @@ struct Bottle: Identifiable, Hashable {
         busy = true
         status = "Running \(action)… Close UEFN before changing its DLL or registry."
         let path = bottle.url.path
-        let finder = finder, picker = picker, startup = startup
+        let enabled = editorBridgeEnabled
         Task.detached {
             let process = Process()
             process.executableURL = URL(fileURLWithPath: "/bin/bash")
-            process.arguments = [script.path, action, path, finder ? "1" : "0", picker ? "1" : "0", startup ? "1" : "0"]
+            process.arguments = [script.path, action, path, enabled ? "1" : "0", enabled ? "1" : "0", enabled ? "1" : "0"]
             process.environment = ProcessInfo.processInfo.environment
             let pipe = Pipe()
             process.standardOutput = pipe

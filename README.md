@@ -1,3 +1,11 @@
+# UEFN Mac Patcher
+
+SwiftUI CrossOver patch manager by iFlone · Version 1.0.0.
+
+The manager has one **Enable EditorBridge** switch, which enables native Finder, native Import picker, and automatic helper startup together. The main window uses macOS translucent material and is fixed at 720 × 610 points. The internal bridge DLL and helper retain their names.
+
+Build with `./Scripts/build-all.sh`, then `open "build/UEFN Mac Patcher.app"`. Requires Apple build tools and LLVM-MinGW. Test in an isolated bottle before modifying an existing installation.
+
 # EditorBridge
 
 Native SwiftUI patch manager for UEFN running in CrossOver on Apple Silicon. Source includes the Windows ARM64X COM bridge and the macOS AppKit Finder/file-picker helper.

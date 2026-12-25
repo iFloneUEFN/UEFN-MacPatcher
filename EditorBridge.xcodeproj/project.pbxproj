@@ -8,7 +8,7 @@
   A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000005, A00000000000000000000003,); sourceTree = "<group>";};
   A00000000000000000000003 = {isa = PBXGroup; name = Products; children = (A00000000000000000000006,); sourceTree = "<group>";};
   A00000000000000000000005 = {isa = PBXGroup; path = Sources/Manager; sourceTree = "<group>"; children = (A00000000000000000000007, A00000000000000000000008, A00000000000000000000009,);};
-  A00000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = EditorBridge.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  A00000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "UEFN Mac Patcher.app"; sourceTree = BUILT_PRODUCTS_DIR;};
   A00000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorBridgeApp.swift; sourceTree = "<group>";};
   A00000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeManager.swift; sourceTree = "<group>";};
   A00000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>";};
@@ -21,8 +21,8 @@
   A00000000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000017,A00000000000000000000018,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
   A00000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0;}; name = Debug;};
   A00000000000000000000016 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0;}; name = Release;};
-  A00000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.editorbridge.manager; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = EditorBridge; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Debug;};
-  A00000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.editorbridge.manager; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = EditorBridge; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Release;};
+  A00000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.iflone.uefnmacpatcher; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = "UEFN Mac Patcher"; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Debug;};
+  A00000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.iflone.uefnmacpatcher; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = "UEFN Mac Patcher"; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Release;};
  };
  rootObject = A00000000000000000000001;
 }
