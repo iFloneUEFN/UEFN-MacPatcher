@@ -18,13 +18,44 @@ private struct WindowAppearance: NSViewRepresentable {
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
-        window.minSize = NSSize(width: 720, height: 610)
-        window.maxSize = NSSize(width: 720, height: 610)
+        window.minSize = NSSize(width: 720, height: 420)
+        window.maxSize = NSSize(width: 720, height: 420)
+    }
+}
+
+@MainActor private final class ConsoleWindow {
+    static let shared = ConsoleWindow()
+    private var window: NSWindow?
+    private let output = NSTextView()
+
+    func show(_ text: String) {
+        if window == nil {
+            let win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 450),
+                               styleMask: [.titled, .closable, .miniaturizable, .resizable],
+                               backing: .buffered, defer: false)
+            win.title = "UEFN Mac Patcher — Console"
+            win.minSize = NSSize(width: 480, height: 260)
+            let scroll = NSScrollView(frame: win.contentView!.bounds)
+            scroll.autoresizingMask = [.width, .height]
+            scroll.hasVerticalScroller = true
+            output.isEditable = false
+            output.isSelectable = true
+            output.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
+            output.textContainerInset = NSSize(width: 12, height: 12)
+            scroll.documentView = output
+            win.contentView = scroll
+            win.center()
+            window = win
+        }
+        output.string = text
+        window?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
 }
 
 struct ContentView: View {
     @StateObject private var manager = BridgeManager()
+    @State private var showGithubNotice = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -39,8 +70,14 @@ struct ContentView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Text(manager.installed ? "Installed" : "Not installed")
-                    .foregroundStyle(manager.installed ? .green : .secondary)
+                Button { ConsoleWindow.shared.show(manager.status) } label: {
+                    Image(systemName: "terminal")
+                }
+                .help("Open installation console")
+                Button { showGithubNotice = true } label: {
+                    Image(systemName: "chevron.left.forwardslash.chevron.right")
+                }
+                .help("GitHub repository (coming soon)")
             }
             HStack {
                 Picker("CrossOver bottle", selection: $manager.selected) {
@@ -49,6 +86,10 @@ struct ContentView: View {
                     }
                 }
                 Button("Refresh") { manager.refresh() }
+                Spacer()
+                Text(manager.installationLabel)
+                    .font(.caption)
+                    .foregroundStyle(manager.managedInstallation ? .green : .secondary)
             }
             .onChange(of: manager.selected) { _ in manager.updateInstalled() }
             GroupBox {
@@ -64,28 +105,34 @@ struct ContentView: View {
             HStack {
                 Button("Apply Patches") { manager.perform(manager.editorBridgeEnabled ? "install" : "uninstall") }
                     .buttonStyle(.borderedProminent)
-                    .disabled(manager.busy || manager.bottle == nil || (!manager.editorBridgeEnabled && !manager.installed))
+                    .disabled(manager.busy || manager.bottle == nil || (!manager.editorBridgeEnabled && !manager.managedInstallation))
                 Button("Uninstall / Roll Back") { manager.perform("uninstall") }
-                    .disabled(manager.busy || manager.bottle == nil || !manager.installed)
+                    .disabled(manager.busy || manager.bottle == nil || !manager.managedInstallation)
                 Spacer()
             }
-            Text("Close UEFN before applying changes. A per-bottle backup is created before modifying COM registrations.")
+            Text("Close UEFN before applying changes. Existing manual installations cannot be safely rolled back without their original registry backup.")
                 .font(.caption).foregroundStyle(.secondary)
-            Text("Installation log").font(.headline)
-            ScrollView {
-                Text(manager.status)
-                    .font(.system(.caption, design: .monospaced))
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(10)
+            Spacer(minLength: 4)
+            VStack(spacing: 6) {
+                Text("Not affiliated with or endorsed by Epic Games.")
+                HStack(spacing: 3) {
+                    Text("Made with ♥ by iFlone ·")
+                    Button("Open source") { showGithubNotice = true }
+                        .buttonStyle(.link)
+                }
             }
-            .frame(maxHeight: .infinity)
-            .background(.quaternary.opacity(0.25))
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
         }
         .padding(24)
-        .frame(width: 720, height: 610)
+        .frame(width: 720, height: 420)
         .background(.ultraThinMaterial)
         .background(WindowAppearance())
+        .alert("GitHub repository", isPresented: $showGithubNotice) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text("The public repository URL hasn't been configured yet.")
+        }
     }
 }

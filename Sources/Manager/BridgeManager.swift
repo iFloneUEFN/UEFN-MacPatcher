@@ -13,6 +13,7 @@ struct Bottle: Identifiable, Hashable {
     @Published var status = "Ready. Choose a CrossOver bottle."
     @Published var busy = false
     @Published var installed = false
+    @Published var managedInstallation = false
 
     init() { refresh() }
 
@@ -32,6 +33,17 @@ struct Bottle: Identifiable, Hashable {
 
     func updateInstalled() {
         installed = bottle.map { FileManager.default.fileExists(atPath: $0.url.appendingPathComponent("drive_c/editorbridge/EditorBridge.dll").path) } ?? false
+        managedInstallation = bottle.map { selected in
+            let backup = selected.url.appendingPathComponent("drive_c/editorbridge/installer-backup")
+            return ["created", "taskbar.reg", "picker.reg"].allSatisfy {
+                FileManager.default.fileExists(atPath: backup.appendingPathComponent($0).path)
+            }
+        } ?? false
+    }
+
+    var installationLabel: String {
+        if !installed { return "Not installed" }
+        return managedInstallation ? "Managed installation" : "Existing installation"
     }
 
     func perform(_ action: String) {

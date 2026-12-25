@@ -61,3 +61,6 @@ Quit UEFN and select **Uninstall / Roll Back**. The installer restores the saved
 ## License
 
 No license has been assigned to the imported bridge code. Confirm ownership and choose a license before publishing.
+
+## UI update
+The manager uses one EditorBridge toggle, a separate console window, and a GitHub placeholder until the repository URL is published. Installation status distinguishes an existing manual installation from a manager-backed installation. Uninstall remains disabled for installations without a valid manager backup. The status is not a runtime verification of UEFN behavior.
