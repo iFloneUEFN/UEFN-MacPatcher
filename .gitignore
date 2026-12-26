@@ -9,3 +9,17 @@ xcuserdata/
 *.log
 *.reg
 *.backup
+
+# Local migration and signing backups
+/backups/
+/.editorbridge-signing-backup-*/
+*.before-*
+
+# Xcode's generated single-project workspace and Python test caches
+*.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+__pycache__/
+*.pyc
+
+# Local validation and regression suites
+/Tests/
+/Scripts/test-verse.sh

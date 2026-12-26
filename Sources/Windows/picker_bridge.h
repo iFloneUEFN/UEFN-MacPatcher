@@ -76,15 +76,17 @@ static BOOL launch_helper(void)
     return TRUE;
 }
 
-static void pump(void)
+static BOOL pump(void)
 {
     MSG msg;
     MsgWaitForMultipleObjects(0, NULL, FALSE, 100, QS_ALLINPUT);
-    while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) {
-        if (msg.message == WM_QUIT) { PostQuitMessage((int)msg.wParam); return; }
+    // Keep checking the response and deadline even under continuous input.
+    for (int i = 0; i < 64 && PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE); ++i) {
+        if (msg.message == WM_QUIT) { PostQuitMessage((int)msg.wParam); return FALSE; }
         TranslateMessage(&msg);
         DispatchMessageW(&msg);
     }
+    return TRUE;
 }
 
 static int read_response(const WCHAR *file, DWORD options,
@@ -134,16 +136,17 @@ static int run_picker(HWND owner, DWORD options, const WCHAR *title,
                       WCHAR (*out)[PATH_CAP], int max)
 {
     static LONG counter;
-    WCHAR base[128], req[160], claimed[160], alive[160], resp[160];
+    WCHAR base[128], req[160], temporary[160], claimed[160], alive[160], resp[160];
     _snwprintf(base, 128, IPC L"%lu-%lu-%ld", GetCurrentProcessId(),
                GetTickCount(), InterlockedIncrement(&counter));
     _snwprintf(req, 160, L"%ls.request", base);
+    _snwprintf(temporary, 160, L"%ls.request.tmp", base);
     _snwprintf(claimed, 160, L"%ls.claimed", base);
     _snwprintf(alive, 160, L"%ls.alive", base);
     _snwprintf(resp, 160, L"%ls.response", base);
 
     CreateDirectoryW(L"C:\\editorbridge\\ipc", NULL);
-    FILE *f = _wfopen(req, L"wb");
+    FILE *f = _wfopen(temporary, L"wb");
     if (!f) return -1;
     fprintf(f, "folders=%d\nmulti=%d\n", !!(options & FOS_PICKFOLDERS),
             !!(options & FOS_ALLOWMULTISELECT));
@@ -175,7 +178,12 @@ static int run_picker(HWND owner, DWORD options, const WCHAR *title,
             CoTaskMemFree(windows_path);
         }
     }
-    fclose(f);
+    /* A directory event may arrive while the initial folder is resolving. */
+    BOOL failed = ferror(f);
+    if (fclose(f) != 0 || failed || !MoveFileW(temporary, req)) {
+        DeleteFileW(temporary);
+        return -1;
+    }
     perf_mark("C request ready");
 
     int n = -1;
@@ -203,7 +211,10 @@ static int run_picker(HWND owner, DWORD options, const WCHAR *title,
                 logf_("helper not responding");
                 break;
             }
-            pump();
+            if (!pump()) {
+                n = 0;
+                break;
+            }
         }
         if (reenable) { EnableWindow(owner, TRUE); SetForegroundWindow(owner); }
     }

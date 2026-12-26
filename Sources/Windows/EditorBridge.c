@@ -42,6 +42,7 @@ static BOOL log_only(void)
 }
 
 #include "picker_bridge.h"
+#include "vscode_hook.h"
 #include "finder_hook.h"
 
 /* A heartbeat owned by the UEFN process. When UEFN exits, this thread stops.
@@ -468,7 +469,7 @@ static void editorbridge_startup_begin(void)
 /* ---- Exports ---- */
 typedef HRESULT (WINAPI *GetClassObjectFn)(REFCLSID, REFIID, void **);
 
-HRESULT WINAPI DllGetClassObject(REFCLSID requested, REFIID iid, LPVOID *out)
+__declspec(dllexport) HRESULT WINAPI DllGetClassObject(REFCLSID requested, REFIID iid, LPVOID *out)
 {
     if (is_target() && IsEqualCLSID(requested, &TASKBAR_CLSID)) {
         editorbridge_startup_begin();
@@ -502,4 +503,4 @@ HRESULT WINAPI DllGetClassObject(REFCLSID requested, REFIID iid, LPVOID *out)
     return hr;
 }
 
-HRESULT WINAPI DllCanUnloadNow(void) { return S_FALSE; }
+__declspec(dllexport) HRESULT WINAPI DllCanUnloadNow(void) { return S_FALSE; }

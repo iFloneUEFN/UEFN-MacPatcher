@@ -4,8 +4,14 @@
  classes = {};
  objectVersion = 56;
  objects = {
+  A00000000000000000000019 = {isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = (A0000000000000000000001A, A0000000000000000000001B,);};
+  A0000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = image.png; path = Logo.png; sourceTree = "<group>";};
+  A0000000000000000000001B = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>";};
+  A0000000000000000000001C = {isa = PBXBuildFile; fileRef = A0000000000000000000001A;};
+  A0000000000000000000001D = {isa = PBXBuildFile; fileRef = A0000000000000000000001B;};
+  A0000000000000000000001E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A0000000000000000000001C, A0000000000000000000001D,); runOnlyForDeploymentPostprocessing = 0;};
   A00000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1500;}; buildConfigurationList = A00000000000000000000013; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A00000000000000000000002; productRefGroup = A00000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000004,); };
-  A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000005, A00000000000000000000003,); sourceTree = "<group>";};
+  A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000005, A00000000000000000000019, A00000000000000000000003,); sourceTree = "<group>";};
   A00000000000000000000003 = {isa = PBXGroup; name = Products; children = (A00000000000000000000006,); sourceTree = "<group>";};
   A00000000000000000000005 = {isa = PBXGroup; path = Sources/Manager; sourceTree = "<group>"; children = (A00000000000000000000007, A00000000000000000000008, A00000000000000000000009,);};
   A00000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "UEFN Mac Patcher.app"; sourceTree = BUILT_PRODUCTS_DIR;};
@@ -15,14 +21,14 @@
   A0000000000000000000000A = {isa = PBXBuildFile; fileRef = A00000000000000000000007;};
   A0000000000000000000000B = {isa = PBXBuildFile; fileRef = A00000000000000000000008;};
   A0000000000000000000000C = {isa = PBXBuildFile; fileRef = A00000000000000000000009;};
-  A00000000000000000000004 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000014; buildPhases = (A0000000000000000000000D,); buildRules = (); dependencies = (); name = EditorBridge; productName = EditorBridge; productReference = A00000000000000000000006; productType = "com.apple.product-type.application";};
+  A00000000000000000000004 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000014; buildPhases = (A0000000000000000000000D, A0000000000000000000001E,); buildRules = (); dependencies = (); name = EditorBridge; productName = EditorBridge; productReference = A00000000000000000000006; productType = "com.apple.product-type.application";};
   A0000000000000000000000D = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A0000000000000000000000A,A0000000000000000000000B,A0000000000000000000000C,); runOnlyForDeploymentPostprocessing = 0;};
   A00000000000000000000013 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000015,A00000000000000000000016,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
   A00000000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000017,A00000000000000000000018,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
   A00000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0;}; name = Debug;};
   A00000000000000000000016 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0;}; name = Release;};
-  A00000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.iflone.uefnmacpatcher; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = "UEFN Mac Patcher"; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Debug;};
-  A00000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.iflone.uefnmacpatcher; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = "UEFN Mac Patcher"; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Release;};
+  A00000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; PRODUCT_BUNDLE_IDENTIFIER = com.iflone.uefnmacpatcher; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = "UEFN Mac Patcher"; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Debug;};
+  A00000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; PRODUCT_BUNDLE_IDENTIFIER = com.iflone.uefnmacpatcher; INFOPLIST_FILE = Resources/Manager-Info.plist; GENERATE_INFOPLIST_FILE = NO; PRODUCT_NAME = "UEFN Mac Patcher"; SWIFT_VERSION = 5.0; MACOSX_DEPLOYMENT_TARGET = 13.0; CODE_SIGNING_ALLOWED = NO;}; name = Release;};
  };
  rootObject = A00000000000000000000001;
 }
